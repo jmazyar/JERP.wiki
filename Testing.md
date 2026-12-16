@@ -55,9 +55,20 @@ must pass validation, and the integrity check must find nothing critical.
 | `return_credit_and_refund` | A return can't exceed what was sold. Prices come from the invoice. A return is credited once. Only a manager can refund, and only once. |
 | `contract_billing_is_bounded` | Contract billing finishes, never bills a period twice, and refuses impossible dates. |
 | `closed_periods_refuse_backdated_postings` | Once the books are closed, nothing can be booked into the closed period. |
+| `a_contract_from_the_end_of_a_month_…`, `contract_periods_…`, `a_contract_…` | A contract year has twelve periods whatever day it starts. A closed month doesn't stop billing. 0 % VAT stays 0 %. |
+| `cancelling_an_invoice_frees_…`, `cancelling_a_bill_frees_…`, `cancelling_contract_invoices_…` | After a cancellation, the sales order, purchase order or contract period can be billed again, once. |
+| `returns_one_by_one_credit_exactly_the_invoice` | Returns in several parts credit the invoice to the cent. |
+| `goods_that_never_left_stock_…`, `an_order_is_invoiced_at_its_confirmed_prices`, `impossible_discounts_…` | Stock only takes back what was delivered. Confirmed prices hold. Discounts and tax rates must make sense. |
+| `reversing_an_entry_…`, `sales_and_vat_reports_agree_with_the_ledger` | Reports by cost center, sales by customer and the VAT return match the ledger after cancellations and credit notes. |
 | `unbalanced_journal_entries_cannot_be_posted` | Debits must equal credits before an entry is posted. |
 | `lead_to_quote` | A lead becomes an opportunity, then a quote. The same lead can't be converted twice. |
 | `hire_to_payroll` | Hiring creates the employee. Payroll creates payslips and never creates them twice for a period. |
+| `nobody_is_hired_without_…`, `a_changed_offer_is_approved_again`, `a_company_can_relax_the_hiring_rules` | Hiring needs an approved and accepted offer; a changed offer needs a new approval; each rule can be relaxed. |
+| `nobody_approves_their_own_…` | Offers, time off, expenses and purchase requests are approved by somebody else. If the company allows it, the audit log says so. |
+| `people_enter_only_their_own_hours`, `only_approved_hours_are_invoiced_…` | Colleagues' hours can't be changed or deleted. Approved hours are locked, and only they are invoiced. |
+| `only_finance_and_the_project_manager_bill_…`, `what_a_project_costs_…` | Who may create project invoices, and change a project's customer, rate, budget and manager. |
+| `large_amounts_need_…`, `whoever_…` | Amounts above the company's limits need the chosen role or two people. Payroll is run and paid, and a credit note issued and refunded, by two people. |
+| `a_permission_taken_away_counts_…` | A changed role counts from the next command. |
 | `roles_only_reach_their_modules` | Each demo user tries a command outside their role. Every one is refused, and no data changes. |
 | `what_each_role_sees_is_limited` | No role sees password hashes. Only admins see the audit log. Visitors who aren't signed in see no company data. |
 | `undo_restores_exactly` | Undo brings back the exact data from before. |
@@ -161,12 +172,13 @@ and only by an administrator), path checks on backup names, events, and `/metric
 
 ### 7. Real browser: `server/tests/browser.py`
 
-Chromium with two signed-in users. It covers:
+Chromium with two signed-in users, and an iPhone in Safari's engine (WebKit). It covers:
 
 - sign-in errors and conflict messages;
 - colleagues' changes appearing without a reload;
 - period closing;
 - the server console, including making a backup;
+- approving hours, and on the iPhone: every page fits the screen, entering time, staying signed in, the home-screen icon;
 - the integrity check;
 - idle sign-out that hides the data;
 - sign-out.

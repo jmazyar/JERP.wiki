@@ -43,9 +43,9 @@
    - People who join or leave during the month are paid pro rata by calendar days. Set **Last working day** on a leaver (and the status *Terminated*); earlier months can still be run for them afterwards.
    - The calculation is deliberately simple (annual salary ÷ 12, flat rates). Salary changes are not dated, so run each month before changing salaries, and check the figures against your local payroll rules.
 3. Check the payslips. Open one and click **Print payslip** for a printable version.
-4. Click **Pay salaries** to book the bank payment.
+4. A second person clicks **Pay salaries** to book the bank payment (an administrator can allow the same person to do both, see [Approval rules](https://github.com/jmazyar/JERP/wiki/Administration#approval-rules)). It is dated the last day of the month, or the first open day if that month is already closed.
 
-Payroll can run only once per month, which prevents double payments.
+Payroll can run only once per month, which prevents double payments, and not for months that have not started yet.
 
 ---
 
@@ -102,12 +102,12 @@ Change the introduction text, the retention period shown in the consent text and
 <img src="https://github.com/jmazyar/JERP/wiki/docs/icons/offers.svg" width="32" align="left"/> An offer goes through *Draft → Pending approval → Approved → Sent → Accepted* (or *Declined* / *Withdrawn*).
 
 1. On the candidate, click **Make offer**. Salary (from the expected salary), job, start date (in 30 days) and expiry (in 10 days) are filled in. Adjust salary, bonus, employment type and terms, then **Create**. The candidate moves to *Offer*.
-2. Click **Submit for approval**. A manager, HR user or admin sees it in **Approvals** and on the dashboard and clicks **Approve** (or **Return to draft**).
+2. Click **Submit for approval**. A manager, HR user or admin sees it in **Approvals** and on the dashboard and clicks **Approve** (or **Return to draft**). Whoever entered or last changed the terms cannot approve the offer.
 3. Click **Print offer letter** to print or save it as PDF, send it to the candidate, then click **Mark as sent**.
 4. When the candidate answers, click **Accepted** or **Declined**. A declined offer moves the candidate to *Rejected* with the reason *Offer declined*.
 5. Click **Hire**. The employee record is created with the offer's salary, start date and employment type, and the start date appears on the **Calendar** as *First day*.
 
-Only draft offers can be edited. To change an approved offer, withdraw it and make a new one.
+Only draft offers can be edited. To change an approved or sent offer, click **Change offer**: it becomes a draft and has to be approved again. These rules can be relaxed under [Company settings → Approval rules](https://github.com/jmazyar/JERP/wiki/Administration#approval-rules).
 
 ### E-mail templates
 
@@ -124,13 +124,13 @@ Click **Disqualify** on the candidate and choose a reason (dragging a card onto 
 ### Candidate privacy
 
 - Applicants agree to the privacy notice on the careers page. The date is stored as **Consent on**.
-- **Anonymize** on a candidate removes their name, contact details, résumé, cover letter, answers, notes and logged e-mails for good. Stage, source, dates and scores stay, so the statistics stay correct.
-- Set **Keep rejected candidates (months)** in **Company settings** (default 12). **Recruiting reports → Candidate privacy** shows how many rejected candidates are older than that and anonymizes them all with **Anonymize now**.
+- **Anonymize** on a candidate removes their name, contact details, résumé, cover letter, answers, notes and logged e-mails for good. Stage, source, dates and scores stay, so the statistics stay correct. The audit log calls candidates by number (*Candidate #12*), so no name is left there either.
+- Set **Keep rejected candidates (months)** in **Company settings** (default 12, at most 1200). **Recruiting reports → Candidate privacy** shows how many rejected candidates are older than that and anonymizes them all with **Anonymize now**.
 - Hired candidates are never anonymized: their data lives on in the employee record.
 
 ### Hire and onboarding
 
-Open the candidate (or the accepted offer) and click **Hire**. The button appears once the candidate is in *Offer* or has an accepted offer; dragging the card onto *Hired* works from any stage. JERP marks the candidate as hired and creates the **employee record** with the job's department and title, and the salary, start date and employment type from the accepted offer. It also creates an **Employee onboarding** project with one task per line of the onboarding checklist (by default *Send welcome e-mail and first-day schedule*, *Prepare laptop and accounts*, *Sign employment contract*, *Add to payroll*, *Introduce team and buddy* and a *30-day check-in*). Edit the checklist under **Company settings → Recruiting & careers page**.
+Open the candidate (or the accepted offer) and click **Hire**. The button appears once the candidate has accepted an approved offer; dragging the card onto *Hired* follows the same rule. JERP marks the candidate as hired and creates the **employee record** with the job's department and title, and the salary, start date and employment type from the accepted offer. It also creates an **Employee onboarding** project with one task per line of the onboarding checklist (by default *Send welcome e-mail and first-day schedule*, *Prepare laptop and accounts*, *Sign employment contract*, *Add to payroll*, *Introduce team and buddy* and a *30-day check-in*). Edit the checklist under **Company settings → Recruiting & careers page**.
 
 ### Recruiting reports
 

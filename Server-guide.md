@@ -244,9 +244,9 @@ Administrators also have **Data & backup → Export backup** and **Import backup
 
 ## 👥 Users, roles and sessions
 
-- Create accounts under **Users & roles → New**. New users get the password `welcome`; ask them to change it, or set one with **Set password**.
-- Each role (Administrator, Manager, Accountant, Sales, Purchasing, Warehouse, HR, Recruiter, Employee, Support) sees only its modules. The server checks permissions for every request, not only the screen.
-- Passwords are stored as salted hashes. Wrong passwords are slowed down.
+- Create accounts under **Users & roles → New**. A new user cannot sign in until you give them a password with **Set password** (at least 8 characters); ask them to change it afterwards.
+- Each role (Administrator, Manager, Accountant, Sales, Purchasing, Warehouse, HR, Recruiter, Employee, Support) sees only its modules. The server checks permissions for every request, not only the screen, and sends each user only the records their role may see. Without signing in, it sends only the published jobs, their departments' names, and the company name, currency and careers texts.
+- Passwords are stored as Argon2id hashes. Wrong passwords are slowed down, and after 10 for the same name from the same address (or 100 from anywhere) within 15 minutes that name has to wait. Restarting `app` ends the wait.
 
 **Sessions.** Sign-in is kept in a secure, HttpOnly cookie. A session ends:
 

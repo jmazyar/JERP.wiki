@@ -123,15 +123,17 @@ When you pick a product on a quote, order or invoice for that customer, the pric
 <img src="https://github.com/jmazyar/JERP/wiki/docs/icons/returns.svg" width="32" align="right"/>
 
 1. **Returns → New**, or **New return** on a posted invoice or an account. Choose the customer, the original invoice, the warehouse and the returned lines, and write the reason. With an invoice, each returned line must be on that invoice, and JERP takes the price, discount and VAT from the invoice line it comes from. When the invoice has the same product on several lines (for example at different prices), JERP takes the units back from the first of those lines first and splits your line when it covers more than one, each part at its own price. You can return at most what each invoice line sold, minus earlier returns: JERP tells you how much is left. **New return** on an invoice fills in every line that can still be returned, with the quantity left; lower the quantities or remove the lines that do not come back. The *Invoice line* column shows which invoice line each returned line takes back.
-2. **Receive goods** when the parcel arrives. Products go back into stock at their current cost, and the value is booked back from cost of goods sold to inventory.
+2. **Receive goods** when the parcel arrives. Products go back into stock at their current cost, and the value is booked back from cost of goods sold to inventory. Goods on an invoice you wrote directly, without a sales order, never left stock in JERP, so stock stays as it is.
 <img src="https://github.com/jmazyar/JERP/wiki/docs/screenshots/returns.png" alt="A credited customer return in its side panel" width="100%"/>
 
 3. **Issue credit note.** The credit first settles what the invoice still has open (its status follows: *Partial* or *Paid*). Whatever is left becomes the customer's **credit** (account 2150 *Customer credits*). No money leaves the bank at this point. Returns of services only can be credited right away. A return without an invoice is an exception: only a manager or administrator can credit it.
    *Example:* invoice 1,000, the customer paid 800, goods worth 300 come back: 200 settles the invoice (now *Paid*), and 100 is kept as customer credit.
-4. **Refund to customer** (managers and administrators) pays the customer credit back from the bank, once. Use it only when the customer wants the money rather than the credit. A refund never exceeds what the customer actually paid on the invoice, minus earlier refunds on it: a credit for an unpaid invoice is never paid out.
+4. **Refund to customer** (managers and administrators, but not whoever issued the credit note; see [Approval rules](https://github.com/jmazyar/JERP/wiki/Administration#approval-rules)) pays the customer credit back from the bank, once. Use it only when the customer wants the money rather than the credit. A refund never exceeds what the customer actually paid on the invoice, minus earlier refunds on it: a credit for an unpaid invoice is never paid out.
 5. **Print credit note** gives a printable credit note for the customer.
 
 An invoice with returns cannot be cancelled: cancel its draft returns first, and for goods already received issue the credit note instead. Receiving and crediting a return also check its invoice again: a return whose invoice is cancelled or not posted is refused.
+
+Cancelling the invoice of a sales order makes the order *Delivered* again (*Confirmed* when it has no stock items), so you can invoice it once more.
 
 ### Contracts and subscriptions
 
@@ -143,7 +145,7 @@ Use contracts for anything you bill again and again: software subscriptions, mai
 
 1. **Contracts → New**, or **New contract** on an account: customer, type, start date, term in months, **billing cycle** (monthly, quarterly, yearly), **amount per billing period** and VAT rate. Tick **Auto renew** if the contract continues by itself.
 2. Click **Activate**.
-3. Click **Bill due periods** on the Contracts page (on a contract the button is called **Bill all due contracts**, because it bills every contract). JERP creates and posts one invoice for every period that has started and has not been billed yet, and moves the **Billed until** date. Running it again the same day bills nothing twice.
+3. Click **Bill due periods** on the Contracts page (on a contract the button is called **Bill all due contracts**, because it bills every contract). JERP creates and posts one invoice for every period that has started and has not been billed yet, and moves the **Billed until** date. Running it again the same day bills nothing twice. A last period cut short by the end date costs the full amount. Cancelling the latest invoice of a contract makes its period due again; if the customer has left, cancel the contract too.
 4. At the end date, contracts with *Auto renew* extend by one term; the others become *Expired*. **Renew** extends a contract by hand.
 
 The Contracts page shows **monthly recurring revenue (MRR)**, the yearly value, the periods waiting to be billed and contracts ending within 30 days without renewal. The sidebar number next to **Contracts** counts the periods to bill.

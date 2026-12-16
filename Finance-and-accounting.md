@@ -11,11 +11,11 @@
 | Page | Purpose |
 |---|---|
 | **Customer invoices** / **Vendor bills** | Create, post, cancel (credit note) and pay documents. The **Open** column shows what is still unpaid. Overdue items are flagged. |
-| **Payments** | Every incoming and outgoing payment with its reference. |
+| **Payments** | Every incoming and outgoing payment with its reference. Refunds to customers, salary payments and maintenance costs are listed too, so their bank lines can be matched. |
 | **Journal entries** | Manual bookings such as accruals or corrections. Debits must equal credits before you can **Post**. Use **Reverse** to undo a posted manual entry. |
-| **Chart of accounts** | Accounts with live balances. Add your own. Accounts that are in use cannot be deleted. |
+| **Chart of accounts** | Accounts with live balances. Add your own. Accounts that are in use cannot be deleted. The accounts JERP posts to itself keep their code and type; you can rename them. |
 | **Cost centers** | Tag lines with a department or cost center for analysis. |
-| **Fixed assets** | Register equipment with cost, salvage value and useful life. **Run depreciation** books one month for all active assets. |
+| **Fixed assets** | Register equipment with cost, salvage value and useful life. **Run depreciation** charges all active assets up to the chosen month, including months skipped since the last run. Months that have not started yet are refused. |
 
 ## Bank reconciliation
 
@@ -24,7 +24,7 @@
 <img src="https://github.com/jmazyar/JERP/wiki/docs/screenshots/bank.png" alt="Bank reconciliation" width="100%"/>
 
 1. Download your bank statement as CSV from online banking.
-2. Open **Bank reconciliation**, click **Import statement**, choose the file or paste the lines. Each line needs **date, description, amount** and optionally a **reference**; commas, semicolons or tabs all work, and money going out is negative. Dates like `2026-12-01`, `01.12.2026` or `01/12/2026` and amounts like `1.234,56` are understood. Lines that were imported before are skipped.
+2. Open **Bank reconciliation**, click **Import statement**, choose the file or paste the lines. Each line needs **date, description, amount** and optionally a **reference**; commas, semicolons or tabs all work, and money going out is negative. Dates like `2026-12-01`, `01.12.2026` or `01/12/2026` and amounts like `1.234,56` are understood; `1,500` and `1.500` both mean one thousand five hundred. Lines that were imported before are skipped.
 3. JERP matches each line to a payment with the same amount and direction, preferring the one whose number or document appears in the reference. Click **Auto-match** to try again later.
 4. Open an **Unmatched** line:
    - **Match** it to one of the suggested payments (those with the same amount are marked), or
@@ -53,7 +53,7 @@ Open **Financial reports** and pick a tab:
 - **Balance sheet:** assets, liabilities and equity on a date. It always balances.
 - **Trial balance:** debit and credit totals for every account.
 - **Receivables aging / Payables aging:** open amounts by age (current, 1–30, 31–60, 61–90, 90+ days).
-- **Sales:** revenue by customer.
+- **Sales:** net sales by customer: invoices minus credit notes.
 - **VAT return:** net sales and output VAT, net purchases and input VAT, and the amount to pay (or reclaim) for the period, straight from the ledger.
 - **Budget vs actual:** see [Budgets](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#budgets).
 

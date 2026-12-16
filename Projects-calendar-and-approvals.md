@@ -13,11 +13,20 @@
 3. **Task board**: drag tasks between *To do → In progress → Review → Done*. Switch between board and list with the **Board / List** buttons.
 4. **Log time** on a project, or use **Timesheets → New**. Project progress updates from the share of tasks that are done.
 
+The **customer** and **hourly rate** of a project are changed by its project manager and by finance, the **budget** by managers and finance, and the **project manager** by managers and administrators. Everyone else on the project sees these fields but cannot change them.
+
+### Approve hours
+
+1. Everyone enters their own hours. Managers and administrators can also enter them for others.
+2. The project manager (or a manager) sees waiting hours in **Approvals**, one line per project, and clicks **Approve**. To check single entries first, open **Timesheets**; **Return** on an entry sends it back to the employee, who corrects it. Nobody approves their own hours.
+3. Approved hours are locked. To correct them, the project manager clicks **Return** first. Invoiced hours can only be corrected after the invoice is cancelled.
+
 ### Invoice project time
 
 1. Give the project a customer and an **hourly rate**. Tick **Billable** on the time entries that the customer pays for.
-2. The **Unbilled** column and the project panel show billable hours not yet invoiced and their value.
-3. Open the project and click **Invoice time**. JERP creates a **draft invoice** with one line per task. The hours are marked as billed (the **Billed** column on timesheets shows the invoice) and are locked, so nothing is invoiced twice. Cancelling the invoice releases the hours again.
+2. The **Unbilled** column and the project panel show billable hours not yet invoiced and their value. **Ready to invoice** counts only the approved ones.
+3. Open the project and click **Invoice time**. The button is there for the project's manager (the user whose linked employee is the **Project manager**) and for roles with access to finance; see [Approval rules](https://github.com/jmazyar/JERP/wiki/Administration#approval-rules). Only managers and administrators can choose the project manager. JERP creates a **draft invoice** with one line per task. The hours are marked as billed (the **Billed** column on timesheets shows the invoice) and are locked, so nothing is invoiced twice. Cancelling the invoice releases the hours again.
+4. An accountant or manager checks the draft and posts it.
 
 ---
 
@@ -39,7 +48,7 @@
 
 <img src="https://github.com/jmazyar/JERP/wiki/docs/icons/approvals.svg" width="32" align="right"/>
 
-**Approvals** collects everything waiting for a decision that your role may take: time-off requests, expense claims and job offers (HR, managers) and purchase requests (managers, buyers, accountants). Click **Approve** or **Reject**, or click the text to open the record first. The sidebar number shows how many are waiting.
+**Approvals** collects everything waiting for a decision that you may take: time-off requests, expense claims and job offers (HR, managers), purchase requests (managers, buyers, accountants) and hours (project managers, managers). Your own requests are not listed: someone else has to approve them (see [Approval rules](https://github.com/jmazyar/JERP/wiki/Administration#approval-rules)). Click **Approve** or **Reject**, or click the text to open the record first. The sidebar number shows how many are waiting.
 
 ### Report builder
 
@@ -59,7 +68,7 @@ Examples: *Opportunities by owner, sum of amount*; *Invoices by date (month), su
 
 <img src="https://github.com/jmazyar/JERP/wiki/docs/icons/comments.svg" width="32" align="right"/>
 
-Every record's side panel ends with a **Comments** box. Write a note for your colleagues and click **Post**; your name and the time are added. You can delete your own comments (administrators can delete any). Use comments for discussion and the **Activity** section for calls, e-mails and meetings with customers.
+Every record's side panel ends with a **Comments** box. Write a note for your colleagues and click **Post**; your name and the time are added. You can change and delete your own comments (administrators can do so with any). You can comment only on records your role can see. Use comments for discussion and the **Activity** section for calls, e-mails and meetings with customers.
 
 ---
 

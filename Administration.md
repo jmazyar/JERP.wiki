@@ -6,12 +6,43 @@
 
 ## Users & roles
 
-- **Users & roles → New**: username, display name, role and linked employee. New users get the password `welcome`. Ask them to change it, or click **Set password**.
-- Roles: **Administrator**, **Manager**, **Accountant**, **Sales**, **Purchasing**, **Warehouse**, **HR**, **Recruiter**, **Employee** and **Support**. Each role sees only its modules, and the engine enforces this too.
+- **Users & roles → New**: username, display name, role and linked employee. A new user cannot sign in until you give them a password: open the user and click **Set password** (at least 8 characters). Ask them to change it afterwards.
+- Roles: **Administrator**, **Manager**, **Accountant**, **Sales**, **Purchasing**, **Warehouse**, **HR**, **Recruiter**, **Employee** and **Support**. Each role sees only its modules, and the engine enforces this too. Invoices, bills, payments and assets go only to roles with a page that shows them. Colleagues' birth dates, addresses, emergency contacts, notes and reasons for time off, and all performance reviews, go only to managers, HR and administrators.
+- Accountants also see **Projects** and the **People** pages every employee has: they bill projects, and enter their own hours, time off and expenses. They cannot approve requests or change employee records.
+- At least one active administrator with a password always remains.
 
 ## Company settings
 
 Company name, address, tax number, currency, default VAT rate, payment terms, income-tax and social-security rates, invoice footer and theme. Click **Save settings**.
+
+### Approval rules
+
+These are strict by default. An administrator can relax them, for example in a small company.
+
+| Setting | Default | What it means |
+| --- | --- | --- |
+| **Offers need approval** | on | A manager, HR user or administrator approves an offer before it is sent and before the candidate is hired. |
+| **Candidates must accept before they are hired** | on | When off, an approved offer is enough. |
+| **Changed offers need approval again** | on | Changing an approved offer ends its approval. |
+| **People may approve their own requests** | off | Nobody approves their own time off, expenses, purchase requests, hours or offers. Turn it on when only one person in the company can approve; the audit log then marks these approvals with *own request*. |
+| **Hours need approval** | on | Only hours approved by the project manager are invoiced. |
+| **Salaries are paid by a second person** | on | Whoever runs the payroll of a month cannot pay it too. |
+| **Refunds are paid by a second person** | on | Whoever issues a credit note cannot refund it too. |
+| **Project managers create draft invoices** | on | For the projects they manage. |
+| **Everyone on projects creates draft invoices** | off | Every role with access to projects, not only finance and the project manager. |
+
+### Approval limits
+
+Under **Company settings → Approval limits**, set stricter rules for large expenses and purchase requests. The list is empty at first: everyone who may approve can then approve any amount. Click **Add limit** and choose:
+
+- **For**: expenses or purchase requests.
+- **Above**: the rule applies to amounts above this one. For purchase requests the total with tax counts. If several limits apply, the highest counts.
+- **Approved by**: the role that has to approve. An administrator can always stand in.
+- **and a second person**: two different people have to approve, in any order, one of them with the chosen role. The request stays open after the first approval, and nothing is booked yet. Changing or rejecting it ends the first approval.
+
+For example: expenses above 1,000 by a manager, and above 10,000 by an administrator and a second person.
+
+Posting invoices and registering payments is always up to roles with access to finance (accountants, managers and administrators).
 
 ## Data & backup
 

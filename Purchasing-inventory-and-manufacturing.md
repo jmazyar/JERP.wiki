@@ -12,7 +12,7 @@
 
 Anyone can ask for something to be bought; a buyer turns approved requests into orders.
 
-1. **Purchase requests → New**: what you need (lines), when you need it, the reason and optionally a vendor. Click **Submit for approval**.
+1. **Purchase requests → New**: what you need (lines), when you need it, the reason and optionally a vendor. Click **Submit for approval**. Only you and the people who approve requests can change, submit or cancel it.
 2. A manager, buyer or accountant sees it in **Approvals** (and on the dashboard) and clicks **Approve** or **Reject**. A rejected request can be changed and submitted again.
 3. The buyer opens the approved request and clicks **Create purchase order**. JERP uses the chosen vendor, or the product's preferred or last vendor, and fills in missing prices from the product cost. The request becomes *Ordered* and links to the new order.
 
@@ -40,7 +40,9 @@ Bills for things that are not stock, such as rent or utilities, can be entered d
 | **Stock moves** | The full stock ledger: receipts, deliveries, transfers, production and adjustments. |
 | **Warehouses** | Add locations. To move stock between them, record a negative quantity in the source warehouse and the same positive quantity in the target. |
 
-**Stock count:** on **Stock levels**, click **Adjust** next to a product. Choose the warehouse, enter the difference between the counted and the shown quantity (for example `-3` if three are missing), and save. The value of the difference is booked to *Inventory adjustments*.
+**Stock count:** on **Stock levels**, click **Adjust** next to a product. Choose the warehouse, enter the difference between the counted and the shown quantity (for example `-3` if three are missing), and save. The value of the difference is booked to *Inventory adjustments*. Goods you add at another unit cost change the average cost, as a goods receipt does; goods you take out always leave at the average cost.
+
+**Cost price:** while a product is in stock, its cost price is the average cost of that stock and cannot be edited. To revalue the stock, take it out with an adjustment and book it in again at the new unit cost.
 
 ---
 
@@ -51,7 +53,7 @@ Bills for things that are not stock, such as rent or utilities, can be entered d
 1. **Bills of materials → New**: choose the finished product, the quantity produced, and the components with their quantities.
 2. Open the BOM and click **New work order**, or use **Work orders → New**. Enter how many to produce and the warehouse.
 3. Click **Start** when production begins. This step is optional.
-4. Click **Complete**. JERP consumes the components, adds the finished goods to stock at the summed component cost, and books the value move.
+4. Click **Complete**. JERP consumes the components, adds the finished goods to stock at the summed component cost, and books the value move. Services on the bill of materials (labour, for example) are for information: nothing is consumed and their cost is not added.
 
 If a component is short, JERP tells you which one and how many are missing. Nothing is changed.
 

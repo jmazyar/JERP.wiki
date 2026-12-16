@@ -116,7 +116,7 @@ JERP covers the everyday work of a small or mid-sized company in one fast, priva
 - Purchase requests need approval from a manager, buyer or accountant before they become purchase orders.
 - A customer's price list fills prices automatically on new quotes, orders and invoices.
 - Completing a maintenance order sets the machine's next service date from its interval.
-- Applicants must agree to the privacy notice; failed knockout questions disqualify automatically. A job offer must be approved by a manager or HR before it is sent, and only drafts can be edited. Hired candidates cannot be anonymized.
+- Applicants must agree to the privacy notice; failed knockout questions disqualify automatically. A job offer must be approved by a manager or HR who did not write it, and accepted by the candidate, before the candidate can be hired; changing it needs a new approval. Administrators can relax these rules in the company settings. Hired candidates cannot be anonymized.
 - Each role sees only its modules. Every change is written to the audit log with user and time.
 </details>
 
@@ -237,7 +237,7 @@ On first start JERP creates the demo company **Aurora Lighting GmbH** (Berlin) w
 |---|---|---|---|
 | `admin` | `admin` | Administrator | everything |
 | `hannah` | `demo` | Manager | everything except administration |
-| `emma` | `demo` | Accountant | finance, assets, payroll, sales, purchasing |
+| `emma` | `demo` | Accountant | finance, assets, payroll, sales, purchasing, projects, own time off and expenses |
 | `lukas` | `demo` | Sales | CRM, sales, customer service, inventory, projects |
 | `mia` | `demo` | Sales | same as lukas: log in as her to try the *Mine* filters |
 | `lea` | `demo` | Warehouse | inventory, manufacturing, purchasing |
@@ -449,7 +449,7 @@ flowchart LR
   ```
 - **Ownership.** CRM records have an owner (defaults to the person who creates them). Lists and boards have a *Mine* filter, and the forecast groups by owner.
 - **Versioned data.** Saved data carries a schema version. Files from a newer version are refused. Older data is not upgraded yet (nobody runs an older version); upgrades will go in `Database::from_value` once the format changes after JERP is in use.
-- **Record-level storage.** On desktop and mobile the data lives in SQLite, one row per record (`core/src/store.rs`, `src-tauri/src/sqlite.rs`). After each command the engine works out which records changed and only those rows are written, in one transaction. The audit log is append-only on disk. The web edition keeps a JSON copy in browser storage. The first start of this version moves an existing `jerp-data.json` into the database and keeps the file as `jerp-data.json.migrated`.
+- **Record-level storage.** On desktop and mobile the data lives in SQLite, one row per record (`core/src/store.rs`, `src-tauri/src/sqlite.rs`). After each command the engine works out which records changed and only those rows are written, in one transaction. The audit log is append-only on disk. The web edition keeps a JSON copy in browser storage.
 - **Exact money.** Amounts are stored as plain numbers, but every money calculation goes through exact decimal arithmetic (`core/src/money.rs`, using `rust_decimal`). Rounding is to cents, half away from zero. Each line's net amount and tax are rounded, and totals are exact sums of the lines. Journal entries are checked for balance to the cent.
 - **Business areas in their own modules.** `db.rs` holds the data, the command bus and permissions. The workflows live next to their domain: `finance.rs`, `sales.rs`, `supply.rs`, `people.rs`, `hiring.rs`, `crm.rs` and `ops.rs`.
 - **Schema-driven screens.** Every record type describes its fields once (`core/src/schema.rs`). Lists, filters, forms, CSV export and search are generated from that description.
@@ -501,7 +501,11 @@ JERP/
 │   ├── tauri.conf.json
 │   └── icons/
 ├── server/                # jerp-server: company server (web app + HTTP API)
-│   ├── src/main.rs        # sign-in cookies, commands, edit-conflict check
+│   ├── src/main.rs        # settings, start-up, recovery after a database outage
+│   ├── src/api.rs         # the web app's requests: reading, signing in, sending commands
+│   ├── src/commands.rs    # running a command: edit-conflict check, saving, taking back
+│   ├── src/session.rs     # who is signed in (cookies)
+│   ├── src/throttle.rs    # limits on wrong passwords
 │   ├── src/pg.rs          # the PostgreSQL company database, reconnection checks
 │   ├── src/admin.rs       # Server console API: status, sessions, backups, events, integrity
 │   ├── src/backup.rs      # backups in the backup folder: write, list, verify, restore
@@ -538,7 +542,7 @@ JERP/
 
 - Saves are transactions: each change is written completely or not at all, even after a crash or power cut. If the database cannot be opened or read, JERP refuses to start rather than risk overwriting it, and tells you what to do.
 - **Export backup** always contains everything, including the password hashes, so it can be restored. On desktop it is produced by the backend and only administrators can export.
-- Passwords are stored as salted, iterated SHA-256 hashes.
+- Passwords are stored as salted Argon2id hashes.
 - Permissions are enforced inside the engine, not only hidden in the UI.
 - **Desktop and mobile:** the backend checks the password, keeps the session and sends the screen only what the role may see. Password hashes never reach the interface; payroll, recruiting, accounting and the audit log are left out for roles without access. You sign in again each time the app starts.
 

@@ -58,6 +58,7 @@ Click any row to open it in the side panel on the right.
 | <kbd>Enter</kbd> | Submit the sign-in form or a dialog |
 
 - Links can be bookmarked. Every page has its own address, for example `#invoices`.
+- Put JERP on your phone's home screen, and it opens like an app. On an iPhone or iPad: open JERP in Safari, tap **Share**, then **Add to Home Screen**. On Android: open it in Chrome and choose **Add to Home screen** in the menu.
 - On a phone, turn the device sideways for wide lists, or scroll them horizontally.
 - Status colours are the same everywhere: grey = draft, blue = posted or open, amber = partial or pending, green = done or paid, red = overdue, cancelled or rejected.
 

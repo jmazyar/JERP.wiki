@@ -7,7 +7,7 @@
 | A button is missing | Your role may not allow the action, or the record is in a status where the action does not apply. For example, posted invoices cannot be edited. |
 | "Not enough … in …" | Not enough stock in that warehouse. Receive goods, transfer stock or adjust the count first. |
 | "Journal is not balanced" | The debit and credit totals of the entry differ. Fix the lines. |
-| "… cannot be deleted because …" | The record is used elsewhere, for example a customer with invoices, or it has been processed. Keep it. For products, untick **Active** to mark them as no longer sold. |
+| "… cannot be deleted because …" | Other records use it (the message names them), for example a customer with invoices, or it has been processed, or JERP posts to the account automatically. Keep it, or change the records named first. For products, untick **Active** to mark them as no longer sold. |
 | "Possible duplicate: lead … already uses …" or "Duplicate: contact … already uses …" | A duplicate exists. Search for the address with <kbd>Ctrl</kbd>+<kbd>K</kbd> and use that record instead. |
 | "Unqualified leads cannot be converted" | Set the lead's status back (for example **Reopen**), then click **Convert**. |
 | A converted lead cannot be edited | Converted leads are locked. Edit the account, contact or opportunity instead. |
@@ -36,10 +36,22 @@
 | "Please answer: …" | The job has a required screening question. Answer it and send the application again. |
 | "Only draft offers can be submitted for approval" | The offer was already submitted. Look at its status in the side panel. |
 | "Only managers and HR can approve offers" | Ask a manager, HR user or admin to approve it in **Approvals**. |
+| "This is your own request, so someone else has to approve it" | Ask another manager, HR user or administrator. If nobody else can, an administrator can turn on **People may approve their own requests** in **Company settings**. |
+| "Make an offer first: …" when hiring | Hiring needs an approved offer that the candidate accepted. Make one on the candidate, or relax the rules under **Company settings → Approval rules**. |
+| "The project's manager has to approve the hours first" | Open **Approvals** (as the project manager or a manager) and approve the hours, then click **Invoice time**. |
+| "You can only enter and change your own hours" | Ask the colleague, or a manager, to change them. |
+| "Only … can change the hourly rate / customer / budget of a project" | Ask the project manager or an accountant. |
+| "You ran this payroll, so someone else has to pay it", "You issued this credit note, so someone else has to refund it" | Ask a colleague with access. If you are the only one, an administrator can turn the rule off under **Company settings → Approval rules**. |
+| "Above …, the role … has to approve", "… a second person has to approve" | The amount is above one of the company's [approval limits](https://github.com/jmazyar/JERP/wiki/Administration#approval-limits). |
+| "Only finance and the manager of this project can create its invoices" | Ask the project manager or an accountant. |
+| "Only managers and administrators can change the project manager of a project" | Leave the **Project manager** as it is and ask a manager to change it. |
 | "The offer must be approved before it is sent" | Click **Submit for approval** and wait for the approval, then **Mark as sent**. |
 | Choosing *Hired* in the candidate's **Stage** field has no effect | Click **Hire** on the candidate, or drag the card onto *Hired* in the pipeline. Both create the employee record and onboarding tasks. |
 | "… expired on …. Make a new offer instead" | The offer passed its expiry date before the candidate accepted. Make a new offer with a later **Expires on** date. |
 | "… was disqualified. Move them back into the pipeline …" | Click **Reopen** on the candidate, then make the offer or hire. |
+| "At least one active administrator with a password must remain" | Make another user an administrator and set their password first. |
+| "You can only enter and change your own time off" (or "… expense claims", "… purchase requests") | Ask that person, a manager or HR to enter it. For time off and expenses, your user must be linked to your employee record (**Users & roles**). |
+| "The data file is damaged: more than one … has the number …" | Two records in the import file share an id, so only one could be kept. Export the backup again. |
 | "Only managers and HR can change employee records" | Employees can file their own time off and expenses, but only managers, HR and admins edit people records. |
 | "The opportunity '…' is marked as lost. Reopen it before confirming this quote" | Move the opportunity back to an open stage, then confirm the quote. Marking a deal lost cancels its open quotes automatically. |
 | "JERP cannot read your company file …" or "… its database … Nothing was changed." | JERP stopped to protect your data. Close it, copy the named file somewhere safe, then remove it or replace it with a backup and start JERP again. |
@@ -60,6 +72,7 @@
 | "'…' is not a valid payment date" or "… billing date; enter it like 2026-12-31" | Enter the date as year-month-day, for example 2026-12-31. |
 | "A posting needs a date" | Enter the document's date, then post it again. |
 | "Period must look like 2026-12" (payroll, depreciation) | Enter the month as year-month. A date in the month (2027-01-15) also works and means that month. |
+| "… has not started yet. Choose a month up to …" | Payroll and depreciation run for the current month or earlier ones, not in advance. |
 | "Payroll for … has already been run" or "Salaries for … have already been paid" | Each month is paid once, however it is written (2027-01, 2027-01-31 or 2027-01-01T00:00 are all January 2027). |
 | "Payslip …: the period '…' must look like 2026-12" | Usually from an import file: payslip periods are months written year-month. |
 | "… draft document(s) are dated on or before …" when closing the books | Post the listed drafts or change their date, then close the books. |
