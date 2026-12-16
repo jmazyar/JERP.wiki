@@ -33,6 +33,8 @@ Bills for things that are not stock, such as rent or utilities, can be entered d
 
 <img src="https://github.com/jmazyar/JERP/wiki/docs/icons/inventory.svg" width="40" align="right"/>
 
+<img src="https://github.com/jmazyar/JERP/wiki/docs/screenshots/stock.png" alt="Stock levels per warehouse" width="100%"/>
+
 | Page | Use it to… |
 |---|---|
 | **Products** | Create items (*Stockable*, *Consumable* or *Service*) with SKU, prices, tax rate, reorder level, **preferred vendor** and **lead time** (used by material planning). |
