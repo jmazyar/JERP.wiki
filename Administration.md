@@ -13,7 +13,7 @@
 
 ## Company settings
 
-Company name, address, tax number, currency, default VAT rate, payment terms, income-tax and social-security rates, invoice footer and theme. Click **Save settings**.
+Company name, address, tax number, currency, default VAT rate, payment terms, flat income-tax and social-security rates (used without [payroll rules](https://github.com/jmazyar/JERP/wiki/People-and-recruiting#payroll-by-the-rules-of-your-country)), the company's bank account for salary payment files, invoice footer, what happens to [orders over a credit limit](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#credit-limits), whether a [payroll provider](https://github.com/jmazyar/JERP/wiki/People-and-recruiting#payroll-through-a-provider) calculates the payroll, and theme. Click **Save settings**.
 
 ### Approval rules
 
