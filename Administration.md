@@ -15,6 +15,8 @@
 
 Company name, address, tax number, currency, default VAT rate, payment terms, flat income-tax and social-security rates (used without [payroll rules](https://github.com/jmazyar/JERP/wiki/People-and-recruiting#payroll-by-the-rules-of-your-country)), the company's bank account for salary payment files, invoice footer, what happens to [orders over a credit limit](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#credit-limits), whether a [payroll provider](https://github.com/jmazyar/JERP/wiki/People-and-recruiting#payroll-through-a-provider) calculates the payroll, and theme. Click **Save settings**.
 
+**Spreadsheet files with semicolons and decimal commas** decides how every CSV export is written (lists, reports, payroll files). On (the default): cells separated by semicolons and numbers like `1234,50`, which spreadsheets set up for Germany and most of Europe open in columns. Off: commas and `1234.50`, for UK and US settings. Either way the file starts with a UTF-8 byte order mark, so umlauts and accents arrive whole. Imports (bank statements, payroll results) read both kinds.
+
 ### Approval rules
 
 <img src="https://github.com/jmazyar/JERP/wiki/docs/screenshots/approval-rules.png" alt="Approval rules in the company settings" width="100%"/>
