@@ -101,4 +101,4 @@ Need more help? Open an issue in the repository and include what you did and the
 
 ---
 
-← [Administration](https://github.com/jmazyar/JERP/wiki/Administration) · [Contents](https://github.com/jmazyar/JERP/wiki/User-guide)
+← [Administration](https://github.com/jmazyar/JERP/wiki/Administration) · [Contents](https://github.com/jmazyar/JERP/wiki/User-guide) · [Coming from another system](https://github.com/jmazyar/JERP/wiki/Coming-from-another-system) →

@@ -21,18 +21,28 @@ Step-by-step help for everyday tasks. Try each step with the demo company before
 | **[Getting started](https://github.com/jmazyar/JERP/wiki/Getting-started)** | Getting around, Tips & keyboard shortcuts |
 | **[Sales and CRM](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM)** | CRM: from lead to won deal, Sales orders: from quote to cash, Customer service |
 | **[Purchasing, inventory and manufacturing](https://github.com/jmazyar/JERP/wiki/Purchasing-inventory-and-manufacturing)** | Purchasing: from order to payment, Inventory, Manufacturing |
-| **[Finance and accounting](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting)** | Everyday finance, Bank reconciliation, Payment reminders (dunning), Budgets, Reports, Period closing |
+| **[Finance and accounting](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting)** | Everyday finance, Bank reconciliation, Payment terms, Payment reminders (dunning), Budgets, Reports, Period closing, Year-end closing, Recurring entries, Fixed assets from bills |
 | **[People and recruiting](https://github.com/jmazyar/JERP/wiki/People-and-recruiting)** | People & payroll, Recruiting |
 | **[Projects, calendar and approvals](https://github.com/jmazyar/JERP/wiki/Projects-calendar-and-approvals)** | Projects, Calendar, approvals, report builder & comments |
 | **[Administration](https://github.com/jmazyar/JERP/wiki/Administration)** | Users & roles, Company settings, Data & backup, Audit log, Data integrity, Server console |
 | **[Troubleshooting](https://github.com/jmazyar/JERP/wiki/Troubleshooting)** | Messages you may see, and what to do about them |
+| **[Coming from another system](https://github.com/jmazyar/JERP/wiki/Coming-from-another-system)** | Words other ERP, CRM and HR systems use, and where to find those things in JERP |
 
 **Find a feature quickly**
 
 | I want to… | Go to |
 |---|---|
+| find what my old system called *business partner*, *material* or *goods issue* | [Coming from another system](https://github.com/jmazyar/JERP/wiki/Coming-from-another-system#words-for-the-same-thing) |
+| merge a customer entered twice | [Sales → Duplicates](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#duplicates) |
+| export or delete a contact's personal data | [Sales → Personal data](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#personal-data-privacy) |
+| see revenue and margin by customer, product or salesperson | [Sales → Sales analysis](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#sales-analysis) |
 | reconcile the bank account | [Finance → Bank reconciliation](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#bank-reconciliation) |
 | send a payment reminder | [Finance → Payment reminders](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#payment-reminders-dunning) |
+| import a CAMT.053, MT940 or CSV bank statement | [Finance → Statement files](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#statement-files-csv-camt053-and-mt940) |
+| pay vendors with a SEPA file, collect direct debits | [Finance → Payment runs and direct debits](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#payment-runs-and-direct-debits) |
+| close the fiscal year | [Finance → Year-end closing](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#year-end-closing) |
+| give the bookings to the tax adviser | [Finance → Reports](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#reports) |
+| set up bank accounts, payment terms and dunning levels | [Administration → Finance settings](https://github.com/jmazyar/JERP/wiki/Administration#finance-settings) |
 | plan a budget, file VAT | [Finance → Budgets](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#budgets) · [Finance → Reports](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#reports) |
 | give a customer special prices | [Sales → Price lists](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#price-lists) |
 | take goods back, credit or refund them | [Sales → Returns and credit notes](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#returns-and-credit-notes) |

@@ -10,6 +10,7 @@
 - [Projects, calendar and approvals](https://github.com/jmazyar/JERP/wiki/Projects-calendar-and-approvals)
 - [Administration](https://github.com/jmazyar/JERP/wiki/Administration)
 - [Troubleshooting](https://github.com/jmazyar/JERP/wiki/Troubleshooting)
+- [Coming from another system](https://github.com/jmazyar/JERP/wiki/Coming-from-another-system)
 
 **[Server guide](https://github.com/jmazyar/JERP/wiki/Server-guide)**
 
