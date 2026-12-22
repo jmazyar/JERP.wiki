@@ -20,7 +20,7 @@ Step-by-step help for everyday tasks. Try each step with the demo company before
 |---|---|
 | **[Getting started](https://github.com/jmazyar/JERP/wiki/Getting-started)** | Getting around, Tips & keyboard shortcuts |
 | **[Sales and CRM](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM)** | CRM: from lead to won deal, Sales orders: from quote to cash, Customer portal, Customer service |
-| **[Purchasing, inventory and manufacturing](https://github.com/jmazyar/JERP/wiki/Purchasing-inventory-and-manufacturing)** | Purchasing: from order to payment, Inventory, Manufacturing |
+| **[Purchasing, inventory and manufacturing](https://github.com/jmazyar/JERP/wiki/Purchasing-inventory-and-manufacturing)** | Purchasing: from order to payment, Supplier portal, Inventory, Manufacturing |
 | **[Finance and accounting](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting)** | Everyday finance, Bank reconciliation, Payment terms, Payment reminders (dunning), Budgets, Cash forecast, Reports, Period closing, Year-end closing, Recurring entries, Fixed assets from bills |
 | **[People and recruiting](https://github.com/jmazyar/JERP/wiki/People-and-recruiting)** | People & payroll, Recruiting |
 | **[Projects, calendar and approvals](https://github.com/jmazyar/JERP/wiki/Projects-calendar-and-approvals)** | Projects, Calendar, approvals, report builder & comments |
@@ -37,6 +37,7 @@ Step-by-step help for everyday tasks. Try each step with the demo company before
 | export or delete a contact's personal data | [Sales → Personal data](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#personal-data-privacy) |
 | see revenue and margin by customer, product or salesperson | [Sales → Sales analysis](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#sales-analysis) |
 | see what waits for me today | [Getting started → My day](https://github.com/jmazyar/JERP/wiki/Getting-started#my-day) |
+| choose dark mode, the date format, denser tables or my start page | [Getting started → Your preferences](https://github.com/jmazyar/JERP/wiki/Getting-started#your-preferences) |
 | invoice a customer or pay a vendor in another currency | [Finance → Other currencies](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#other-currencies) |
 | reconcile the bank account | [Finance → Bank reconciliation](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#bank-reconciliation) |
 | send a payment reminder | [Finance → Payment reminders](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#payment-reminders-dunning) |
@@ -49,6 +50,7 @@ Step-by-step help for everyday tasks. Try each step with the demo company before
 | see whether the cash lasts the next 13 weeks | [Finance → Cash forecast](https://github.com/jmazyar/JERP/wiki/Finance-and-accounting#cash-forecast) |
 | give a customer special prices | [Sales → Price lists](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#price-lists) |
 | let customers see their invoices and accept quotations online | [Sales → Customer portal](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#customer-portal) |
+| let vendors quote, confirm orders and send invoices online | [Purchasing → Supplier portal](https://github.com/jmazyar/JERP/wiki/Purchasing-inventory-and-manufacturing#supplier-portal) |
 | take goods back, credit or refund them | [Sales → Returns and credit notes](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#returns-and-credit-notes) |
 | bill a subscription or service contract | [Sales → Contracts and subscriptions](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#contracts-and-subscriptions) |
 | set sales targets | [Sales → Sales quotas](https://github.com/jmazyar/JERP/wiki/Sales-and-CRM#sales-quotas) |
