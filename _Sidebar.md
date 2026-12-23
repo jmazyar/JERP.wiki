@@ -15,3 +15,7 @@
 **[Server guide](https://github.com/jmazyar/JERP/wiki/Server-guide)**
 
 **[Testing](https://github.com/jmazyar/JERP/wiki/Testing)**
+
+**[Building and releasing](https://github.com/jmazyar/JERP/wiki/Building-and-releasing)**
+
+**[Developing](https://github.com/jmazyar/JERP/wiki/Developing)**
